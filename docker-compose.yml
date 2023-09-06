@@ -1,0 +1,60 @@
+version: '3.5'
+
+services:
+  vault:
+    image: hashicorp/vault
+    container_name: vault
+    hostname: vault
+    command: --cap-add=IPC_LOCK
+    ports:
+      - '8200:8200'
+    networks:
+      - backend
+    volumes:
+      - ./data/vault/file:/vault/file
+      - ./data/vault/logs:/vault/logs
+      - ./data/vault/config:/vault/config
+    restart: unless-stopped
+  consul:
+    image: hashicorp/consul
+    container_name: consul
+    hostname: consul
+    ports:
+      - '8500:8500'
+    networks:
+      - backend
+    volumes:
+      - ./data/consul:/consul/data
+    restart: unless-stopped
+  redis:
+    image: redis:alpine
+    container_name: redis
+    hostname: redis
+    ports:
+      - '6379:6379'
+    networks:
+      - backend
+    volumes:
+      - ./data/redis:/data
+    restart: unless-stopped
+  openldap:
+    image: bitnami/openldap:latest
+    container_name: openldap
+    hostname: openldap
+    ports:
+      - '1389:1389'
+    networks:
+      - backend
+    volumes:
+      - ./data/ldap:/bitnami/openldap
+    environment:
+      - LDAP_ADMIN_USERNAME=admin
+      - LDAP_ADMIN_PASSWORD=adminpassword
+    restart: unless-stopped
+    profiles:
+      - ldap
+
+networks:
+  backend:
+    name: backend
+    external: true
