@@ -1,20 +1,6 @@
 version: '3.5'
 
 services:
-  vault:
-    image: hashicorp/vault
-    container_name: vault
-    hostname: vault
-    command: --cap-add=IPC_LOCK
-    ports:
-      - '8200:8200'
-    networks:
-      - backend
-    volumes:
-      - ./data/vault/file:/vault/file
-      - ./data/vault/logs:/vault/logs
-      - ./data/vault/config:/vault/config
-    restart: unless-stopped
   consul:
     image: hashicorp/consul
     container_name: consul
@@ -25,6 +11,24 @@ services:
       - backend
     volumes:
       - ./data/consul:/consul/data
+    restart: unless-stopped
+  vault:
+    image: hashicorp/vault
+    container_name: vault
+    hostname: vault
+    cap_add:
+      - IPC_LOCK
+    ports:
+      - '8200:8200'
+    networks:
+      - backend
+    volumes:
+      - ./data/vault/config:/vault/config.d
+      - ./data/vault/file:/vault/file
+      - ./data/vault/logs:/vault/logs
+    environment:
+      VAULT_ADDR: 'http://0.0.0.0:8200'
+      VAULT_DEV_ROOT_TOKEN_ID: 'myroot'
     restart: unless-stopped
   redis:
     image: redis:alpine
