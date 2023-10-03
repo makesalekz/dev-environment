@@ -57,6 +57,16 @@ services:
     restart: unless-stopped
     profiles:
       - ldap
+  nats:
+    image: nats
+    container_name: nats
+    hostname: nats
+    ports:
+      - '4222:4222'
+      - '8222:8222'
+    networks:
+      - backend
+    restart: unless-stopped
 
 networks:
   backend:
