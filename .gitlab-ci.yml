@@ -8,4 +8,5 @@ deploy:
   script:
     - docker stop nats
     - docker rm nats
+    - docker network create backend
     - docker compose up -d
