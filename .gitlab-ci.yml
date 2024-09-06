@@ -4,7 +4,7 @@ stages:
 deploy:
   stage: deploy
   tags:
-    - dev
+    - deploy-dev
   script:
     - docker stop nats
     - docker rm nats
