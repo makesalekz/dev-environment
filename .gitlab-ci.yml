@@ -1,0 +1,11 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  tags:
+    - dev
+  script:
+    - docker stop nats
+    - docker rm nats
+    - docker compose up -d

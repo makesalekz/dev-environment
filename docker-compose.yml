@@ -67,6 +67,9 @@ services:
     networks:
       - backend
     restart: unless-stopped
+    command: ["-js"]
+    volumes:
+      - ./nats-data:/data
 
 networks:
   backend:
