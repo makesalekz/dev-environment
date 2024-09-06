@@ -6,4 +6,6 @@ deploy:
   tags:
     - dev-go
   script:
+    - docker stop nats
+    - docker rm nats
     - docker compose up -d nats
