@@ -8,7 +8,7 @@ services:
     networks:
       - backend
     volumes:
-      - ./data/consul:/consul/data
+      - consul_data:/consul/data
     restart: unless-stopped
 
   vault:
@@ -58,6 +58,9 @@ volumes:
     external: true
   vault_logs:
     name: vault_logs
+    external: true
+  consul_data:
+    name: consul_data
     external: true
   nats_data:
     name: nats_data
