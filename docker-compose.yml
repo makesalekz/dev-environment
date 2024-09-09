@@ -1,10 +1,8 @@
 services:
   consul:
-    image: hashicorp/consul:1.15.6
+    image: hashicorp/consul
     container_name: consul
     hostname: consul
-    ports:
-      - '8500:8500'
     networks:
       - backend
     volumes:
@@ -17,8 +15,6 @@ services:
     hostname: vault
     cap_add:
       - IPC_LOCK
-    ports:
-      - '8200:8200'
     networks:
       - backend
     volumes:
@@ -35,9 +31,6 @@ services:
     image: nats
     container_name: nats
     hostname: nats
-    ports:
-      - '4222:4222'
-      - '8222:8222'
     networks:
       - backend
     restart: unless-stopped
