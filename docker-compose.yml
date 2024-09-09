@@ -1,6 +1,6 @@
 services:
   consul:
-    image: hashicorp/consul
+    image: hashicorp/consul:1.15.6
     container_name: consul
     hostname: consul
     ports:

@@ -13,5 +13,24 @@ deploy:
     - docker volume create consul_data || true
     - docker volume create nats_data || true
     - docker compose up -d
-    - sleep 10
+    - sleep 20
     - docker exec vault vault login myroot
+    - docker exec vault vault auth enable approle
+    - docker exec vault vault policy write app_media /vault/config.d/app_media.hcl
+    - docker exec vault vault policy write app_notifications /vault/config.d/app_notifications.hcl
+    - docker exec vault vault policy write app_rbac /vault/config.d/app_rbac.hcl
+    - docker exec vault vault policy write app_tenants /vault/config.d/app_tenants.hcl
+    - docker exec vault vault policy write app_iam /vault/config.d/app_iam.hcl
+    - docker exec vault vault policy write app_contacts /vault/config.d/app_contacts.hcl
+    - docker exec vault vault policy write app_events /vault/config.d/app_events.hcl
+    - docker exec vault vault policy write app_chats /vault/config.d/app_chats.hcl
+    - docker exec vault vault policy write app_ai-knowledge /vault/config.d/app_ai-knowledge.hcl
+    - docker exec vault vault policy write app_ai-cal-copilot /vault/config.d/app_ai-cal-copilot.hcl
+    - docker exec vault vault policy write app_pms-attachments.hcl /vault/config.d/app_pms-attachments.hcl
+    - docker exec vault vault policy write app_pms-projects.hcl /vault/config.d/app_pms-projects.hcl
+    - docker exec vault vault policy write app_pms-resources.hcl /vault/config.d/app_pms-resources.hcl
+    - docker exec vault vault policy write app_pms-tasks.hcl /vault/config.d/app_pms-tasks.hcl
+    - docker exec vault vault policy write app_pms-timeline.hcl /vault/config.d/app_pms-timeline.hcl
+    - docker exec vault vault policy write app_bff-cal-mobile.hcl /vault/config.d/app_bff-cal-mobile.hcl
+    - docker exec vault vault policy write app_bff-knowledge.hcl /vault/config.d/app_bff-knowledge.hcl
+    - docker exec vault vault policy write app_bff-pms.hcl /vault/config.d/app_bff-pms.hcl
