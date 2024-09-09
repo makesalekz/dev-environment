@@ -6,6 +6,11 @@ deploy:
   tags:
     - dev-go
   script:
-    - docker stop nats
-    - docker rm nats
-    - docker compose up -d nats
+    - docker network create backend || true
+    - docker volume create vault_config || true
+    - docker volume create vault_file || true
+    - docker volume create vault_logs || true
+    - docker volume create nats_data || true
+    - docker compose up -d
+    - sleep 10
+    - docker exec vault vault login myroot
