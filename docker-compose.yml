@@ -38,6 +38,17 @@ services:
     volumes:
       - nats_data:/data
 
+  typesense:
+    image: typesense/typesense:26.0
+    container_name: typesense
+    hostname: typesense
+    networks:
+      - backend
+    volumes:
+      - typesense_data:/data
+    restart: unless-stopped
+    command: '--data-dir /data --api-key=${TYPESENSE_API_KEY} --enable-cors'
+
 networks:
   backend:
     name: backend
@@ -58,5 +69,8 @@ volumes:
     external: true
   nats_data:
     name: nats_data
+    external: true
+  typesense_data:
+    name: typesense_data
     external: true
     

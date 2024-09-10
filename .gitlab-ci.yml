@@ -12,6 +12,7 @@ deploy:
     - docker volume create vault_logs || true
     - docker volume create consul_data || true
     - docker volume create nats_data || true
+    - docker volume create typesense_data || true
     - docker compose up -d
     - sleep 20
     - docker exec vault vault login myroot
