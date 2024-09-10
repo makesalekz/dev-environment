@@ -31,6 +31,7 @@ deploy:
     - docker exec vault vault policy write app_pms-resources /vault/config.d/app_pms-resources.hcl || true
     - docker exec vault vault policy write app_pms-tasks /vault/config.d/app_pms-tasks.hcl || true
     - docker exec vault vault policy write app_pms-timeline /vault/config.d/app_pms-timeline.hcl || true
+    - docker exec vault vault policy write app_bff-admin /vault/config.d/app_bff-admin.hcl || true
     - docker exec vault vault policy write app_bff-cal-mobile /vault/config.d/app_bff-cal-mobile.hcl || true
     - docker exec vault vault policy write app_bff-knowledge /vault/config.d/app_bff-knowledge.hcl || true
     - docker exec vault vault policy write app_bff-pms /vault/config.d/app_bff-pms.hcl || true
