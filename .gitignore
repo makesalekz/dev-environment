@@ -32,6 +32,7 @@ Thumbs.db
 *.log
 bin/
 data/
+.env
 
 # Develop tools
 .vscode/

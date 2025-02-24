@@ -49,6 +49,17 @@ services:
     restart: unless-stopped
     command: '--data-dir /data --api-key=${TYPESENSE_API_KEY} --enable-cors'
 
+  dragonfly:
+    image: 'docker.dragonflydb.io/dragonflydb/dragonfly'
+    container_name: dragonfly
+    hostname: dragonfly
+    networks:
+      - backend
+    ulimits:
+      memlock: -1
+    volumes:
+      - dragonfly_data:/data
+
 networks:
   backend:
     name: backend
@@ -73,4 +84,6 @@ volumes:
   typesense_data:
     name: typesense_data
     external: true
-    
+  dragonfly_data:
+    name: dragonfly_data
+    external: true
