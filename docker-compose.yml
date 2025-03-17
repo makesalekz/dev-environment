@@ -8,6 +8,8 @@ services:
     volumes:
       - consul_data:/consul/data
     restart: unless-stopped
+    ports: 
+      - "8500:8500"
 
   vault:
     image: hashicorp/vault
@@ -28,6 +30,8 @@ services:
       VAULT_DEV_ROOT_TOKEN_ID: 'myroot'
     restart: unless-stopped
     entrypoint: vault server -config /vault/config.d/config.hcl
+    ports: 
+      - "8200:8200"
 
   nats:
     image: nats
@@ -39,6 +43,8 @@ services:
     command: ["-js"]
     volumes:
       - nats_data:/data
+    ports:
+      - "4222:4222"
 
   typesense:
     image: typesense/typesense:26.0
@@ -61,6 +67,9 @@ services:
       memlock: -1
     volumes:
       - dragonfly_data:/data
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
 
 networks:
   backend:
