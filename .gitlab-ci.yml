@@ -18,8 +18,8 @@ deploy:
     - docker run --rm -v vault_config:/vault/config.d -v "$(pwd)":/source alpine sh -c "cp /source/config.hcl /vault/config.d/"
     - docker compose up -d
     - sleep 20
-    #- docker exec vault vault login myroot
-    #- docker exec vault vault auth enable approle || true
+    - docker exec vault vault login ${VAULT_TOKEN}
+    - docker exec vault vault auth enable approle || true
     - docker exec vault vault policy write app_media /vault/config.d/app_media.hcl || true
     - docker exec vault vault policy write app_notifications /vault/config.d/app_notifications.hcl || true
     - docker exec vault vault policy write app_rbac /vault/config.d/app_rbac.hcl || true
