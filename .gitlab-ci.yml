@@ -10,6 +10,7 @@ deploy:
     - docker volume create vault_config || true
     - docker volume create vault_file || true
     - docker volume create vault_logs || true
+    - docker volume create vault_data || true
     - docker volume create consul_data || true
     - docker volume create nats_data || true
     - docker volume create typesense_data || true
