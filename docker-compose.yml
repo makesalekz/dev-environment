@@ -71,6 +71,22 @@ services:
     ports:
       - "6379:6379"
 
+  db:
+    image: postgres:15.4
+    container_name: postgres_db
+    hostname: postgres_db
+    networks:
+      - backend
+    environment:
+      - PGDATA=/var/lib/postgresql/data/pgdata
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+
 networks:
   backend:
     name: backend
@@ -100,4 +116,7 @@ volumes:
     external: true
   dragonfly_data:
     name: dragonfly_data
+    external: true
+  postgres_data:
+    name: postgres_data
     external: true
