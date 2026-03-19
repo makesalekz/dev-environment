@@ -88,6 +88,28 @@ services:
     ports:
       - "5432:5432"
 
+  neo4j:
+    image: neo4j:5.26-community
+    container_name: neo4j
+    hostname: neo4j
+    networks:
+      - backend
+    environment:
+      - NEO4J_AUTH=neo4j/neo4j@qalai
+      - NEO4J_PLUGINS=["apoc"]
+      - NEO4J_server_memory_heap_initial__size=256m
+      - NEO4J_server_memory_heap_max__size=512m
+      - NEO4J_server_memory_pagecache_size=256m
+      - NEO4J_dbms_security_procedures_unrestricted=*
+      - NEO4J_dbms_security_procedures_allowlist=*
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    restart: unless-stopped
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+
 networks:
   backend:
     name: backend
@@ -120,4 +142,10 @@ volumes:
     external: true
   postgres_data:
     name: postgres_data
+    external: true
+  neo4j_data:
+    name: neo4j_data
+    external: true
+  neo4j_logs:
+    name: neo4j_logs
     external: true
